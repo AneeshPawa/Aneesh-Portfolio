@@ -16,7 +16,7 @@ export default function CTA() {
           </p>
           <a
             href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-sm bg-primary text-on-primary px-xl py-md rounded-xl font-headline-md text-headline-md hover:brightness-110 transition-all shadow-lg shadow-primary/20"
+            className="inline-flex items-center gap-sm bg-primary text-on-primary px-lg py-sm md:px-xl md:py-md rounded-xl font-title-md text-title-md md:font-headline-md md:text-headline-md hover:brightness-110 transition-all shadow-lg shadow-primary/20"
           >
             Get In Touch <Icon name="mail" />
           </a>

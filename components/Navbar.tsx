@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { profile } from "@/data/profile";
 
@@ -8,6 +11,8 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <header className="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 transition-all duration-200 ease-in-out">
       <div className="flex justify-between items-center px-gutter py-sm max-w-container-max mx-auto">
@@ -28,13 +33,36 @@ export default function Navbar() {
           <ThemeToggle />
         </nav>
 
-        {/* Mobile menu trigger — wire up to a drawer/sheet as the site grows */}
-        <button className="md:hidden text-on-surface-variant" aria-label="Open menu">
-          <span className="material-symbols-outlined" aria-hidden="true">
-            menu
-          </span>
-        </button>
+        {/* Mobile menu trigger */}
+        <div className="flex items-center gap-sm md:hidden">
+          <ThemeToggle />
+          <button 
+            className="text-on-surface-variant p-xs" 
+            aria-label="Open menu"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            <span className="material-symbols-outlined" aria-hidden="true">
+              {isOpen ? "close" : "menu"}
+            </span>
+          </button>
+        </div>
       </div>
+
+      {/* Mobile Dropdown Menu */}
+      {isOpen && (
+        <div className="md:hidden absolute top-full left-0 w-full bg-surface/95 backdrop-blur-md border-b border-outline-variant/30 flex flex-col py-sm shadow-lg">
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setIsOpen(false)}
+              className="px-gutter py-sm font-title-md text-title-md text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      )}
     </header>
   );
 }

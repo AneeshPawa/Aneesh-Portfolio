@@ -26,7 +26,7 @@ export default function Experience() {
                       {item.company} • {item.period}
                     </p>
                   </div>
-                  <span className="px-sm py-xs rounded-full bg-primary/10 text-primary font-label-md text-label-md border border-primary/20 whitespace-nowrap">
+                  <span className="w-fit px-sm py-xs rounded-full bg-primary/10 text-primary font-label-md text-label-md border border-primary/20 whitespace-nowrap">
                     {item.type}
                   </span>
                 </div>
