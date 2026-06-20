@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #636195;
+    --on-primary: #ffffff;
+    --primary-container: #e6e5f8;
+    --on-primary-container: #201e4a;
+    --primary-fixed: #e6e5f8;
+    --on-primary-fixed: #201e4a;
+    --primary-fixed-dim: #c5c3eb;
+    --on-primary-fixed-variant: #494778;
+
+    --secondary: #1ea362;
+    --on-secondary: #ffffff;
+    --secondary-container: #d2f6e3;
+    --on-secondary-container: #00381e;
+    --secondary-fixed: #d2f6e3;
+    --on-secondary-fixed: #00381e;
+    --secondary-fixed-dim: #45de8e;
+    --on-secondary-fixed-variant: #00522d;
+
+    --tertiary: #8a5036;
+    --on-tertiary: #ffffff;
+    --tertiary-container: #ffdacb;
+    --on-tertiary-container: #351000;
+    --tertiary-fixed: #ffdbcc;
+    --on-tertiary-fixed: #351000;
+    --tertiary-fixed-dim: #ffb695;
+    --on-tertiary-fixed-variant: #6c3921;
+
+    --error: #ba1a1a;
+    --on-error: #ffffff;
+    --error-container: #ffdad6;
+    --on-error-container: #410002;
+
+    --background: #f8f9fc;
+    --on-background: #16161a;
+    
+    --surface: #ffffff;
+    --on-surface: #16161a;
+    --surface-variant: #f2f3f7;
+    --on-surface-variant: #565867;
+
+    --surface-container-lowest: #f8f9fc;
+    --surface-lowest: #ffffff;
+    --surface-container-low: #ffffff;
+    --surface-container: #ffffff;
+    --surface-container-high: #f1f2f6;
+    --surface-container-highest: #e9eaef;
+    --surface-dim: #d8d6dc;
+    --surface-bright: #ffffff;
+    --surface-tint: #636195;
+    
+    --inverse-surface: #2f3036;
+    --inverse-on-surface: #f1f0f5;
+    --inverse-primary: #c5c3eb;
+
+    --outline: #636195;
+    --outline-variant: #c4c6d4;
+    --outline-glow: rgba(99, 97, 149, 0.2);
+    --status-success: #1ea362;
+  }
+
+  .dark {
+    --on-primary-fixed-variant: #434176;
+    --primary: #e2dfff;
+    --inverse-surface: #dbe2fd;
+    --primary-fixed: #e3dfff;
+    --error-container: #93000a;
+    --error: #ffb4ab;
+    --on-background: #dbe2fd;
+    --on-secondary-fixed-variant: #005236;
+    --on-tertiary-fixed: #351000;
+    --on-tertiary: #50240d;
+    --on-secondary-fixed: #002114;
+    --surface-container-low: #131b2e;
+    --on-surface-variant: #c8c5d0;
+    --secondary-fixed-dim: #4edea3;
+    --surface-container: #171f33;
+    --primary-container: #c3c0ff;
+    --surface-container-highest: #2d3449;
+    --on-surface: #dbe2fd;
+    --inverse-primary: #5a5890;
+    --primary-fixed-dim: #c3c0ff;
+    --surface-variant: #2d3449;
+    --on-primary-fixed: #161349;
+    --surface-container-lowest: #060d20;
+    --tertiary: #ffdacb;
+    --surface-tint: #c3c0ff;
+    --secondary-fixed: #6ffbbe;
+    --surface-container-high: #222a3e;
+    --tertiary-fixed: #ffdbcc;
+    --outline: #928f9a;
+    --on-primary-container: #4e4c83;
+    --surface: #0b1326;
+    --on-primary: #2c2a5e;
+    --on-error-container: #ffdad6;
+    --inverse-on-surface: #283044;
+    --surface-bright: #31394e;
+    --on-secondary: #003824;
+    --background: #0b1326;
+    --secondary-container: #00b47d;
+    --on-tertiary-container: #79442b;
+    --secondary: #4edea3;
+    --tertiary-fixed-dim: #ffb695;
+    --on-tertiary-fixed-variant: #6c3921;
+    --tertiary-container: #feb594;
+    --on-secondary-container: #003e28;
+    --outline-variant: #47464f;
+    --surface-dim: #0b1326;
+    --on-error: #690005;
+    --surface-lowest: #060e20;
+    --outline-glow: rgba(195, 192, 255, 0.2);
+    --status-success: #4edea3;
+  }
+
+  body {
+    @apply bg-background text-on-background transition-colors duration-200;
+  }
+}
+
+/* Material Symbols icon font rendering */
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* "Open to Work" style status dot pulse */
+.status-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Scroll-reveal animation classes toggled by the RevealOnScroll component */
+.reveal {
+  opacity: 0;
+  transform: translateY(2.5rem);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .status-pulse {
+    animation: none;
+  }
+}
